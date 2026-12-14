@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Articles Practice Lab: Cafés, Food & Money</title>
+<link rel="icon" type="image/png" href="favicon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #FFF8F3 0%, #FFEDD5 48%, #FED7AA 100%);
+      color: #1c1917;
+      min-height: 100vh;
+    }
+
+    .sunset-gradient {
+      background: linear-gradient(135deg, #FF6B35 0%, #F7931E 60%, #EA580C 100%);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(251, 146, 60, 0.28);
+      box-shadow: 0 20px 50px -15px rgba(194, 65, 12, 0.14);
+    }
+
+    .pill-option {
+      transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .pill-option:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .tab-scroll::-webkit-scrollbar {
+      height: 5px;
+    }
+    .tab-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .tab-scroll::-webkit-scrollbar-thumb {
+      background: #fdba74;
+      border-radius: 9999px;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade-slide {
+      animation: fadeSlide 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="pb-14">
+
+  <!-- Sticky Top Progress & Score Header -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-orange-200/80 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl sunset-gradient text-white flex items-center justify-center font-extrabold text-sm shadow-sm">
+          Ø
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-stone-900 leading-tight">
+            Articles Practice Lab
+          </h1>
+          <p class="text-xs text-stone-500">Cafés, Restaurants, Meals &amp; Money</p>
+        </div>
+      </div>
+
+      <!-- Overall Progress & Total Score -->
+      <div class="flex items-center gap-3 self-start sm:self-auto">
+        <div class="text-right">
+          <div class="text-xs font-semibold text-stone-500">Total Score</div>
+          <div class="text-sm sm:text-base font-extrabold text-orange-600">
+            <span id="totalScore">0</span> / 70
+          </div>
+        </div>
+        <div class="w-28 sm:w-36 h-2.5 bg-orange-100 rounded-full overflow-hidden border border-orange-200/60">
+          <div id="totalProgressBar" class="h-full sunset-gradient transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exercise Navigation Stepper -->
+    <nav class="max-w-5xl mx-auto px-4 sm:px-6 pb-3 pt-1 overflow-x-auto tab-scroll">
+      <div id="exerciseTabs" class="flex items-center gap-2 min-w-max"></div>
+    </nav>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6">
+    <div id="exerciseContainer" class="glass-card rounded-3xl p-5 sm:p-8 md:p-10 animate-fade-slide">
+      <!-- Dynamic Exercise Content Injected Here -->
+    </div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // EXERCISE DATA (7 Distinct Exercises × 10 Thought-Provoking Sentences)
+    // =========================================================================
+    const exercises = [
+      {
+        id: 1,
+        shortTitle: "Ex 1: Sound & Intro",
+        title: "Exercise 1: Sound vs. Spelling & First Mention",
+        type: "pills",
+        instruction: "Listen to the first SOUND of the next word, not the spelling! Choose a, an, the, or – (no article).",
+        items: [
+          {
+            before: "Excuse me, do you have ",
+            after: " euro coin for the coffee machine?",
+            options: ["a", "an", "the", "–"],
+            answer: "a",
+            hint: "Say 'euro' out loud. Does it start with a vowel sound or a 'Y' sound?",
+            explanation: "'Euro' starts with a /j/ consonant sound ('yoo-ro'), so we use 'a'."
+          },
+          {
+            before: "We waited ",
+            after: " hour for our table on Friday night.",
+            options: ["a", "an", "the", "–"],
+            answer: "an",
+            hint: "Is the 'h' in 'hour' pronounced or silent?",
+            explanation: "The 'h' in 'hour' is silent. It starts with a vowel sound ('our') → 'an'."
+          },
+          {
+            before: "Every waiter in this hotel wears ",
+            after: " clean white uniform.",
+            options: ["a", "an", "the", "–"],
+            answer: "a",
+            hint: "Look at the word right after the gap ('clean')—what sound does it start with?",
+            explanation: "'Clean' starts with a /k/ consonant sound, and we mean one uniform → 'a'."
+          },
+          {
+            before: "I usually start my morning with ",
+            after: " espresso at the corner café.",
+            options: ["a", "an", "the", "–"],
+            answer: "an",
+            hint: "Here you mean one cup, and 'espresso' starts with a vowel sound.",
+            explanation: "'Espresso' starts with a vowel sound /e/, and we mean one single cup → 'an'."
+          },
+          {
+            before: "This restaurant has ",
+            after: " useful app for splitting the bill with friends.",
+            options: ["a", "an", "the", "–"],
+            answer: "a",
+            hint: "Pronounce 'useful'. It starts with a 'Y' sound ('yooz-ful').",
+            explanation: "'Useful' starts with a /j/ consonant sound ('yooz-ful') → 'a'."
+          },
+          {
+            before: "Thank you! You are ",
+            after: " honest waiter—I almost left my wallet on the chair.",
+            options: ["a", "an", "the", "–"],
+            answer: "an",
+            hint: "The 'h' in 'honest' is silent, just like in 'hour'.",
+            explanation: "The 'h' in 'honest' is silent ('on-est'), so it takes 'an'."
+          },
+          {
+            before: "Look! There is ",
+            after: " empty table near the sunny window.",
+            options: ["a", "an", "the", "–"],
+            answer: "an",
+            hint: "You are pointing out one table for the first time, and 'empty' starts with /e/.",
+            explanation: "First time mentioning one table; 'empty' starts with a vowel sound → 'an'."
+          },
+          {
+            before: "Is there ",
+            after: " ATM near this bakery? I need some cash.",
+            options: ["a", "an", "the", "–"],
+            answer: "an",
+            hint: "Say the letter 'A' in 'ATM'—it sounds like 'ay' (a vowel sound).",
+            explanation: "The letter 'A' is pronounced /eɪ/ (a vowel sound) → 'an ATM'."
+          },
+          {
+            before: "My sister works as ",
+            after: " barista in a busy city café.",
+            options: ["a", "an", "the", "–"],
+            answer: "a",
+            hint: "In English, what article do we always put before someone's job?",
+            explanation: "Always use 'a/an' before someone's job ('a barista')."
+          },
+          {
+            before: "We ordered ",
+            after: " two desserts and a pot of green tea.",
+            options: ["a", "an", "the", "–"],
+            answer: "–",
+            hint: "'Two desserts' is plural and has a number. Do you need an article here?",
+            explanation: "Never use 'a/an' with plural nouns ('two desserts') → no article (–)."
+          }
+        ]
+      },
+      {
+        id: 2,
+        shortTitle: "Ex 2: Meals Trap",
+        title: "Exercise 2: Breakfast, Lunch & Dinner Traps",
+        type: "dropdown",
+        instruction: "Daily meals normally take NO article—unless there is an adjective or a specific situation. Choose carefully!",
+        items: [
+          {
+            before: "What time do you usually have ",
+            after: " breakfast on weekdays?",
+            options: ["a", "an", "the", "–"],
+            answer: "–",
+            hint: "Is there an adjective before 'breakfast', or is this just a normal daily routine?",
+            explanation: "Routine daily meals take no article ('have breakfast')."
+          },
+          {
+            before: "We only had 20 minutes, so we grabbed ",
+            after: " quick lunch near the office.",
+            options: ["a", "an", "the", "–"],
+            answer: "a",
+            hint: "Notice the adjective 'quick' describing 'lunch'.",
+            explanation: "Meal + adjective ('quick lunch') takes 'a/an'."
+          },
+          {
+            before: "",
+            after: " breakfast at this hotel is included in the room price.",
+            options: ["A", "An", "The", "–"],
+            answer: "The",
+            hint: "We are not talking about all breakfasts—only the specific breakfast at this hotel.",
+            explanation: "Specific meal ('the breakfast at this hotel') takes 'The'."
+          },
+          {
+            before: "Thank you so much for ",
+            after: " wonderful dinner! Everything was delicious.",
+            options: ["a", "an", "the", "–"],
+            answer: "a",
+            hint: "There is a describing word ('wonderful') right before 'dinner'.",
+            explanation: "Meal + adjective ('wonderful dinner') takes 'a'."
+          },
+          {
+            before: "Let's meet for a coffee right after ",
+            after: " lunch.",
+            options: ["a", "an", "the", "–"],
+            answer: "–",
+            hint: "Preposition + daily meal name ('after lunch', 'before dinner')—no adjective here.",
+            explanation: "'After lunch' refers to the daily meal in general → no article (–)."
+          },
+          {
+            before: "Did you enjoy ",
+            after: " dinner we had at that Italian place yesterday?",
+            options: ["a", "an", "the", "–"],
+            answer: "the",
+            hint: "Both speakers know which exact dinner they are talking about (yesterday's dinner).",
+            explanation: "Specific meal that both speakers know ('the dinner yesterday') → 'the'."
+          },
+          {
+            before: "Wash your hands! ",
+            after: " Dinner is on the table.",
+            options: ["A", "An", "The", "–"],
+            answer: "–",
+            hint: "Fixed family/home expression: 'Breakfast/Lunch/Dinner is ready!'",
+            explanation: "'Dinner is ready / on the table' uses no article."
+          },
+          {
+            before: "Because our flight was delayed, we ate ",
+            after: " early supper at the airport.",
+            options: ["a", "an", "the", "–"],
+            answer: "an",
+            hint: "Meal + adjective ('early'). Check the first sound of 'early'!",
+            explanation: "Meal + adjective starting with a vowel sound ('early supper') → 'an'."
+          },
+          {
+            before: "I never skip ",
+            after: " breakfast, even when I am in a hurry.",
+            options: ["a", "an", "the", "–"],
+            answer: "–",
+            hint: "Talking about the daily meal in general as a habit.",
+            explanation: "General habit with a daily meal → no article (–)."
+          },
+          {
+            before: "How much did ",
+            after: " business lunch cost in total?",
+            options: ["a", "an", "the", "–"],
+            answer: "the",
+            hint: "You are asking about the bill for one specific lunch that already happened.",
+            explanation: "Asking about one specific meal that already happened → 'the'."
+          }
+        ]
+      },
+      {
+        id: 3,
+        shortTitle: "Ex 3: Food & Drinks",
+        title: "Exercise 3: Countable vs. Uncountable Food & Drinks",
+        type: "toggle",
+        instruction: "Is it a substance in general, a single cup/portion, or a specific item on the table? Tap to select.",
+        items: [
+          {
+            before: "I can't start my day without ",
+            after: " coffee.",
+            options: ["a", "an", "the", "–"],
+            answer: "–",
+            hint: "Here 'coffee' means the drink in general, not one single cup.",
+            explanation: "Coffee as a drink/substance in general is uncountable → no article (–)."
+          },
+          {
+            before: "Good morning! Could I have ",
+            after: " black coffee to go, please?",
+            options: ["a", "an", "the", "–"],
+            answer: "a",
+            hint: "You are ordering 1 cup at a counter.",
+            explanation: "In a café, 'a coffee' means one cup of coffee → 'a'."
+          },
+          {
+            before: "Be careful! ",
+            after: " tea in this cup is boiling hot.",
+            options: ["A", "An", "The", "–"],
+            answer: "The",
+            hint: "Not all tea—specifically the tea inside this cup right in front of you.",
+            explanation: "Specific tea ('in this cup') → 'The'."
+          },
+          {
+            before: "Do you take ",
+            after: " milk or sugar in your espresso?",
+            options: ["a", "an", "the", "–"],
+            answer: "–",
+            hint: "'Milk' is an uncountable liquid here.",
+            explanation: "'Milk' is uncountable when speaking generally → no article (–)."
+          },
+          {
+            before: "Could you pass ",
+            after: " salt and pepper, please?",
+            options: ["a", "an", "the", "–"],
+            answer: "the",
+            hint: "Both you and the listener can see the salt shaker on the table.",
+            explanation: "Both people see the salt on the table → 'the salt'."
+          },
+          {
+            before: "We are thirsty. Let's order ",
+            after: " large bottle of still water.",
+            options: ["a", "an", "the", "–"],
+            answer: "a",
+            hint: "Look at the countable word 'bottle' (1 bottle).",
+            explanation: "'Water' is uncountable, but 'a bottle' is countable (1 bottle) → 'a'."
+          },
+          {
+            before: "For dessert, I'd like ",
+            after: " piece of warm apple pie.",
+            options: ["a", "an", "the", "–"],
+            answer: "a",
+            hint: "We are counting one portion: 'piece'.",
+            explanation: "'Pie' can be uncountable, so we count 'a piece' → 'a'."
+          },
+          {
+            before: "",
+            after: " Fresh orange juice is healthier than sweet soda.",
+            options: ["A", "An", "The", "–"],
+            answer: "–",
+            hint: "A general truth about orange juice as a drink.",
+            explanation: "General statement about orange juice as a drink → no article (–)."
+          },
+          {
+            before: "Waiter, we ordered two waters and ",
+            after: " orange juice.",
+            options: ["a", "an", "the", "–"],
+            answer: "an",
+            hint: "You mean 1 glass of orange juice, and 'orange' starts with a vowel sound.",
+            explanation: "Ordering one glass of orange juice; 'orange' starts with a vowel sound → 'an'."
+          },
+          {
+            before: "",
+            after: " Bread at this French bakery is always fresh and crunchy.",
+            options: ["A", "An", "The", "–"],
+            answer: "The",
+            hint: "Specific bread ('at this French bakery'), not bread in general.",
+            explanation: "Specific bread ('at this French bakery'), not all bread in the world → 'The'."
+          }
+        ]
+      },
+      {
+        id: 4,
+        shortTitle: "Ex 4: Fix the Mistake",
+        title: "Exercise 4: Spot & Fix the Grammar Mistake",
+        type: "errorFix",
+        instruction: "Read each sentence carefully. Choose the ONLY grammatically natural sentence from the 3 options.",
+        items: [
+          {
+            prompt: "Paying at the counter:",
+            choices: [
+              "Can I pay by the card here?",
+              "Can I pay by card here?",
+              "Can I pay by a card here?"
+            ],
+            answer: "Can I pay by card here?",
+            hint: "After 'pay by ...', we do NOT use any article.",
+            explanation: "'Pay by card' and 'pay in cash' are fixed expressions with NO article."
+          },
+          {
+            prompt: "Finishing your meal:",
+            choices: [
+              "Excuse me, could we have a bill, please?",
+              "Excuse me, could we have bill, please?",
+              "Excuse me, could we have the bill, please?"
+            ],
+            answer: "Excuse me, could we have the bill, please?",
+            hint: "There is only one specific bill for your table.",
+            explanation: "Both you and the waiter know which bill it is (for your table) → 'the bill'."
+          },
+          {
+            prompt: "Talking about money:",
+            choices: [
+              "I don't have a money in my pocket.",
+              "I don't have money in my pocket.",
+              "I don't have the moneys in my pocket."
+            ],
+            answer: "I don't have money in my pocket.",
+            hint: "'Money' is uncountable—you can never count '1 money, 2 moneys'.",
+            explanation: "'Money' is uncountable—never say 'a money' or 'moneys'."
+          },
+          {
+            prompt: "Rewarding good service:",
+            choices: [
+              "The service was great, so let's leave a tip.",
+              "The service was great, so let's leave tip.",
+              "The service was great, so let's leave an tip."
+            ],
+            answer: "The service was great, so let's leave a tip.",
+            hint: "'Tip' is singular and countable, and starts with /t/.",
+            explanation: "'Tip' is a singular countable noun → 'leave a tip'."
+          },
+          {
+            prompt: "Comparing dishes on the menu:",
+            choices: [
+              "What is best dish in this restaurant?",
+              "What is a best dish in this restaurant?",
+              "What is the best dish in this restaurant?"
+            ],
+            answer: "What is the best dish in this restaurant?",
+            hint: "Superlatives ('best', 'cheapest', 'most popular') always need one specific article.",
+            explanation: "Superlatives ('best', 'cheapest', 'most popular') always take 'the'."
+          },
+          {
+            prompt: "Talking about general likes:",
+            choices: [
+              "I really love the Italian restaurants.",
+              "I really love Italian restaurants.",
+              "I really love an Italian restaurants."
+            ],
+            answer: "I really love Italian restaurants.",
+            hint: "Plural nouns when talking in general do not take an article.",
+            explanation: "Plural nouns in general statements take NO article."
+          },
+          {
+            prompt: "Paying with banknotes:",
+            choices: [
+              "Here is 20-euro note. Keep the change!",
+              "Here is a 20-euro note. Keep change!",
+              "Here is a 20-euro note. Keep the change!"
+            ],
+            answer: "Here is a 20-euro note. Keep the change!",
+            hint: "'Note' is singular countable (1 banknote), and 'change' is the specific money left over.",
+            explanation: "'A 20-euro note' (1 countable banknote) + 'Keep the change' (the specific money left over)."
+          },
+          {
+            prompt: "At lunchtime:",
+            choices: [
+              "I usually eat lunch at work.",
+              "I usually eat a lunch at the work.",
+              "I usually eat the lunch at work."
+            ],
+            answer: "I usually eat lunch at work.",
+            hint: "Neither daily meals ('lunch') nor the fixed phrase 'at work' take an article.",
+            explanation: "No article before daily meals ('eat lunch') and fixed place 'at work'."
+          },
+          {
+            prompt: "Using a specific card:",
+            choices: [
+              "She paid with credit card.",
+              "She paid with a credit card.",
+              "She paid with an credit card."
+            ],
+            answer: "She paid with a credit card.",
+            hint: "Unlike 'by card', 'with + singular countable noun' needs 'a'.",
+            explanation: "We say 'by card' (no article), OR 'with a credit card' (countable noun 'card')."
+          },
+          {
+            prompt: "Ordering a snack:",
+            choices: [
+              "I'd like a egg sandwich and an tea.",
+              "I'd like an egg sandwich and a tea.",
+              "I'd like an egg sandwich and an tea."
+            ],
+            answer: "I'd like an egg sandwich and a tea.",
+            hint: "Check the first sounds of 'egg' (vowel) and 'tea' (consonant).",
+            explanation: "'Egg' starts with a vowel sound ('an egg sandwich'); 'tea' starts with /t/ ('a tea')."
+          }
+        ]
+      },
+      {
+        id: 5,
+        shortTitle: "Ex 5: Café Story",
+        title: "Exercise 5: A Story at Sunset Bistro (1st vs. 2nd Mention)",
+        type: "story",
+        instruction: "Read the connected story from start to finish. Use the Hint / Show Answer buttons below for each numbered gap!",
+        segments: [
+          { text: "Yesterday evening, Leo and Maya wanted to find ", answer: "a", options: ["a", "an", "the", "–"], hint: "They haven't chosen a restaurant yet—any cozy one.", explanation: "First time mentioning any restaurant (not specific yet) → 'a'." },
+          { text: " cozy restaurant near the river. They saw ", answer: "an", options: ["a", "an", "the", "–"], hint: "First time seeing this bistro; 'Italian' starts with a vowel sound.", explanation: "First mention; 'Italian' begins with a vowel sound → 'an'." },
+          { text: " Italian bistro with fairy lights outside. When they walked in, ", answer: "the", options: ["a", "an", "the", "–"], hint: "Now we already know which bistro—the one they just walked into!", explanation: "Second mention (the bistro they just saw) → 'the'." },
+          { text: " bistro was almost full, but ", answer: "a", options: ["a", "an", "the", "–"], hint: "Introducing one friendly waiter for the first time.", explanation: "First time introducing the waiter → 'a'." },
+          { text: " friendly waiter showed them to a quiet corner. He gave them ", answer: "the", options: ["a", "an", "the", "–"], hint: "In a restaurant, both waiter and guests know what 'the menu' is.", explanation: "In a restaurant, 'the menu' is a standard shared item → 'the'." },
+          { text: " menu and lit a candle on the table. Leo ordered ", answer: "–", options: ["a", "an", "the", "–"], hint: "'Pasta' is an uncountable food word here.", explanation: "'Pasta' is uncountable when speaking generally → no article (–)." },
+          { text: " pasta with mushrooms, and Maya chose ", answer: "a", options: ["a", "an", "the", "–"], hint: "Ordering one single dish ('Greek salad').", explanation: "One single dish ('a Greek salad') → 'a'." },
+          { text: " Greek salad. Everything was tasty, so they asked for ", answer: "the", options: ["a", "an", "the", "–"], hint: "The specific bill for their dinner.", explanation: "Specific bill for their meal → 'the'." },
+          { text: " bill. Leo paid in ", answer: "–", options: ["a", "an", "the", "–"], hint: "Fixed payment phrase: 'pay in ...'", explanation: "Fixed payment expression: 'pay in cash' → no article (–)." },
+          { text: " cash and left ", answer: "a", options: ["a", "an", "the", "–"], hint: "'Tip' is singular countable, and 'generous' starts with /dʒ/.", explanation: "Countable singular noun + adjective ('a generous tip') → 'a'." },
+          { text: " generous tip.", answer: null }
+        ]
+      },
+      {
+        id: 6,
+        shortTitle: "Ex 6: Contrast Pairs",
+        title: "Exercise 6: Why Does the Article Change? (Contrast Pairs)",
+        type: "contrast",
+        instruction: "Look closely at the contrast between two similar ideas. Choose the right article for each gap.",
+        items: [
+          {
+            badge: "Place: Any vs. Shared",
+            before: "A: Let's get some cash. Is there a bank nearby?  B: Yes, ",
+            after: " bank is next to the post office.",
+            options: ["a", "an", "the", "–"],
+            answer: "the",
+            hint: "Speaker B means the specific local bank in this neighborhood.",
+            explanation: "Speaker B refers to the specific local bank everyone in the area knows → 'the'."
+          },
+          {
+            badge: "Local Services",
+            before: "I have to go to ",
+            after: " supermarket before I go home.",
+            options: ["a", "an", "the", "–"],
+            answer: "the",
+            hint: "Usual local services ('bank', 'post office', 'supermarket') take 'the'.",
+            explanation: "Local services we visit regularly ('the supermarket', 'the bank') take 'the'."
+          },
+          {
+            badge: "Countable Bird vs. Uncountable Meat",
+            before: "We don't eat ",
+            after: " chicken very often; we prefer fish.",
+            options: ["a", "an", "the", "–"],
+            answer: "–",
+            hint: "Here 'chicken' is food/meat (uncountable), not a live farm bird.",
+            explanation: "'Chicken' as food/meat is uncountable → no article (–). ('A chicken' is the live bird!)"
+          },
+          {
+            badge: "General vs. Specific Price",
+            before: "",
+            after: " Prices in tourist cafés are usually very high.",
+            options: ["A", "An", "The", "–"],
+            answer: "–",
+            hint: "'Prices' is plural and talks about tourist cafés in general.",
+            explanation: "Plural noun 'Prices' in a general statement → no article (–)."
+          },
+          {
+            badge: "General vs. Specific Price",
+            before: "Look at ",
+            after: " prices on this menu! A small coffee is €8!",
+            options: ["a", "an", "the", "–"],
+            answer: "the",
+            hint: "Now we mean the specific prices printed on this exact menu.",
+            explanation: "Specific prices ('on this menu') → 'the'."
+          },
+          {
+            badge: "Fixed Phrase: Home / Work",
+            before: "I forgot my wallet at ",
+            after: " home, so I paid with my phone.",
+            options: ["a", "an", "the", "–"],
+            answer: "–",
+            hint: "'At home' and 'at work' never take an article.",
+            explanation: "'At home' is a fixed expression with NO article."
+          },
+          {
+            badge: "Order of Courses",
+            before: "For ",
+            after: " main course, I'd like the grilled salmon.",
+            options: ["a", "an", "the", "–"],
+            answer: "the",
+            hint: "Each meal has one 'first course', one 'main course', etc.",
+            explanation: "Parts of a meal in order ('the starter', 'the main course') take 'the'."
+          },
+          {
+            badge: "Specific Chef",
+            before: "That soup was amazing! Please give my compliments to ",
+            after: " chef.",
+            options: ["a", "an", "the", "–"],
+            answer: "the",
+            hint: "You mean the chef who cooked your meal in this restaurant.",
+            explanation: "Both speaker and waiter know which chef (the chef of this restaurant) → 'the'."
+          },
+          {
+            badge: "Uncountable Change (Coins)",
+            before: "Sorry, I only have a €50 note. Do you have ",
+            after: " change?",
+            options: ["a", "an", "the", "–"],
+            answer: "–",
+            hint: "When 'change' means coins/smaller money, it is uncountable.",
+            explanation: "'Change' (coins/smaller bills) is uncountable → no article (–)."
+          },
+          {
+            badge: "One Extra Glass",
+            before: "Waiter, could we also get ",
+            after: " extra glass for the water?",
+            options: ["a", "an", "the", "–"],
+            answer: "an",
+            hint: "One countable glass; check the first sound of 'extra'.",
+            explanation: "One countable glass; 'extra' starts with a vowel sound /e/ → 'an'."
+          }
+        ]
+      },
+      {
+        id: 7,
+        shortTitle: "Ex 7: Final Challenge",
+        title: "Exercise 7: Final Boss Challenge (Mixed Traps)",
+        type: "pills",
+        instruction: "All rules mixed together! Think about sounds, meals, money, specificity, and uncountable nouns.",
+        items: [
+          {
+            before: "It costs only ",
+            after: " euro for a refill of filter coffee.",
+            options: ["a", "an", "the", "–"],
+            answer: "a",
+            hint: "Remember the pronunciation trap with 'euro' ('yoo-ro')!",
+            explanation: "Sound trap! 'Euro' starts with /j/ ('yoo-ro') → 'a euro'."
+          },
+          {
+            before: "We had ",
+            after: " amazing brunch at that new café on Sunday.",
+            options: ["a", "an", "the", "–"],
+            answer: "an",
+            hint: "Meal ('brunch') + adjective ('amazing'). Listen to the first sound of 'amazing'.",
+            explanation: "Meal + adjective starting with a vowel sound ('amazing brunch') → 'an'."
+          },
+          {
+            before: "Do you prefer paying by ",
+            after: " card or in cash?",
+            options: ["a", "an", "the", "–"],
+            answer: "–",
+            hint: "'By card' and 'in cash' work the exact same way.",
+            explanation: "Fixed phrase: 'pay by card' takes no article (–)."
+          },
+          {
+            before: "Excuse me, ",
+            after: " Wi-Fi in this café isn't working. What is the password?",
+            options: ["a", "an", "the", "–"],
+            answer: "the",
+            hint: "You mean the specific Wi-Fi network of this café.",
+            explanation: "Specific Wi-Fi ('in this café') → 'the'."
+          },
+          {
+            before: "She ordered ",
+            after: " herbal tea and a slice of lemon cake.",
+            options: ["a", "an", "the", "–"],
+            answer: "a",
+            hint: "Ordering one cup of tea; 'herbal' starts with a consonant sound /h/.",
+            explanation: "'Herbal' starts with a pronounced /h/ sound → 'a herbal tea'."
+          },
+          {
+            before: "Never leave ",
+            after: " valuable things on a café table when you go to the counter.",
+            options: ["a", "an", "the", "–"],
+            answer: "–",
+            hint: "'Valuable things' is plural and gives general advice.",
+            explanation: "General plural noun ('valuable things') → no article (–)."
+          },
+          {
+            before: "This is ",
+            after: " most expensive restaurant in the whole city!",
+            options: ["a", "an", "the", "–"],
+            answer: "the",
+            hint: "Look at 'most expensive'—it's a superlative!",
+            explanation: "Superlative ('most expensive') always requires 'the'."
+          },
+          {
+            before: "I'm starving! I haven't eaten anything since ",
+            after: " breakfast.",
+            options: ["a", "an", "the", "–"],
+            answer: "–",
+            hint: "Normal daily meal with no adjective after 'since'.",
+            explanation: "Daily meal without an adjective ('since breakfast') → no article (–)."
+          },
+          {
+            before: "Could you give me ",
+            after: " receipt for my business lunch, please?",
+            options: ["a", "an", "the", "–"],
+            answer: "a",
+            hint: "'Receipt' is a singular countable paper document (pronounced 'ri-seet').",
+            explanation: "Asking for one countable document ('a receipt') → 'a'."
+          },
+          {
+            before: "Half ",
+            after: " hour later, our hot pizzas finally arrived!",
+            options: ["a", "an", "the", "–"],
+            answer: "an",
+            hint: "Silent 'h' in 'hour' → 'half ___ hour'.",
+            explanation: "Fixed phrase 'half an hour' because 'hour' starts with a silent 'h' → 'an'."
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let activeExerciseIndex = 0;
+    // userAnswers[exIndex][itemIndex] = string | null
+    const userAnswers = exercises.map(ex => {
+      if (ex.type === "story") {
+        return ex.segments.filter(s => s.answer !== null).map(() => null);
+      }
+      return ex.items.map(() => null);
+    });
+
+    // Per-item Hint & Show Answer state
+    const itemHintsOpen = exercises.map(ex => {
+      const count = ex.type === "story" ? ex.segments.filter(s => s.answer !== null).length : ex.items.length;
+      return Array(count).fill(false);
+    });
+
+    const itemRevealed = exercises.map(ex => {
+      const count = ex.type === "story" ? ex.segments.filter(s => s.answer !== null).length : ex.items.length;
+      return Array(count).fill(false);
+    });
+
+    const checkedState = exercises.map(() => false);
+    const showExplanationsState = exercises.map(() => false);
+
+    // =========================================================================
+    // RENDERING & UI UPDATES
+    // =========================================================================
+    function renderTabs() {
+      const tabsContainer = document.getElementById('exerciseTabs');
+      tabsContainer.innerHTML = '';
+
+      exercises.forEach((ex, idx) => {
+        const score = getExerciseScore(idx);
+        const isChecked = checkedState[idx];
+        const isActive = idx === activeExerciseIndex;
+
+        const btn = document.createElement('button');
+        btn.onclick = () => {
+          activeExerciseIndex = idx;
+          renderAll();
+        };
+
+        let badgeHtml = '';
+        if (isChecked) {
+          const isPerfect = score === 10;
+          badgeHtml = `<span class="ml-1.5 px-1.5 py-0.5 rounded-md text-[11px] font-bold ${
+            isPerfect ? 'bg-emerald-500 text-white' : 'bg-orange-200 text-orange-900'
+          }">${score}/10</span>`;
+        } else {
+          const answeredCount = userAnswers[idx].filter(a => a !== null).length;
+          if (answeredCount > 0) {
+            badgeHtml = `<span class="ml-1.5 text-[11px] opacity-75">(${answeredCount}/10)</span>`;
+          }
+        }
+
+        btn.className = `px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center whitespace-nowrap ${
+          isActive
+            ? 'sunset-gradient text-white shadow-md shadow-orange-500/20'
+            : 'bg-orange-50 hover:bg-orange-100 text-stone-700 border border-orange-200/70'
+        }`;
+        btn.innerHTML = `<span>${ex.shortTitle}</span>${badgeHtml}`;
+        tabsContainer.appendChild(btn);
+      });
+    }
+
+    function updateTotalScoreUI() {
+      let total = 0;
+      exercises.forEach((_, idx) => {
+        if (checkedState[idx]) {
+          total += getExerciseScore(idx);
+        }
+      });
+      document.getElementById('totalScore').textContent = total;
+      const pct = (total / 70) * 100;
+      document.getElementById('totalProgressBar').style.width = `${pct}%`;
+    }
+
+    function getExerciseScore(exIdx) {
+      const ex = exercises[exIdx];
+      const answers = userAnswers[exIdx];
+      let correct = 0;
+
+      if (ex.type === "story") {
+        const gaps = ex.segments.filter(s => s.answer !== null);
+        gaps.forEach((g, i) => {
+          if (answers[i] === g.answer) correct++;
+        });
+      } else {
+        ex.items.forEach((item, i) => {
+          if (answers[i] === item.answer) correct++;
+        });
+      }
+      return correct;
+    }
+
+    function selectAnswer(exIdx, itemIdx, value) {
+      if (checkedState[exIdx] || itemRevealed[exIdx][itemIdx]) return; // Lock if checked or answer revealed
+      userAnswers[exIdx][itemIdx] = value;
+      renderExercise();
+      renderTabs();
+    }
+
+    function toggleItemHint(exIdx, itemIdx) {
+      itemHintsOpen[exIdx][itemIdx] = !itemHintsOpen[exIdx][itemIdx];
+      renderExercise();
+    }
+
+    function revealItemAnswer(exIdx, itemIdx) {
+      const ex = exercises[exIdx];
+      const correctAnswer = ex.type === "story"
+        ? ex.segments.filter(s => s.answer !== null)[itemIdx].answer
+        : ex.items[itemIdx].answer;
+
+      userAnswers[exIdx][itemIdx] = correctAnswer;
+      itemRevealed[exIdx][itemIdx] = true;
+      renderExercise();
+      renderTabs();
+    }
+
+    function renderHelperControls(exIdx, itemIdx, isLocked) {
+      const hintOpen = itemHintsOpen[exIdx][itemIdx];
+      const revealed = itemRevealed[exIdx][itemIdx];
+
+      return `
+        <div class="flex flex-wrap items-center gap-2 mt-3 pt-2.5 border-t border-orange-100/80">
+          <button
+            type="button"
+            onclick="toggleItemHint(${exIdx}, ${itemIdx})"
+            class="px-2.5 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1 ${
+              hintOpen
+                ? 'bg-amber-200 text-amber-950'
+                : 'bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/80'
+            }"
+          >
+            <span>💡</span>
+            <span>${hintOpen ? 'Hide Hint' : 'Hint'}</span>
+          </button>
+
+          <button
+            type="button"
+            ${(revealed || isLocked) ? 'disabled' : ''}
+            onclick="revealItemAnswer(${exIdx}, ${itemIdx})"
+            class="px-2.5 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1 ${
+              revealed
+                ? 'bg-emerald-100 text-emerald-800 border border-emerald-200 cursor-default'
+                : 'bg-stone-100 hover:bg-orange-100 text-stone-700 hover:text-orange-900 border border-stone-200 disabled:opacity-40'
+            }"
+          >
+            <span>👁️</span>
+            <span>${revealed ? 'Answer Shown' : 'Show Answer'}</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function checkExercise(exIdx) {
+      checkedState[exIdx] = true;
+      showExplanationsState[exIdx] = true;
+      renderAll();
+    }
+
+    function toggleExplanations(exIdx) {
+      showExplanationsState[exIdx] = !showExplanationsState[exIdx];
+      renderExercise();
+    }
+
+    function resetExercise(exIdx) {
+      userAnswers[exIdx] = userAnswers[exIdx].map(() => null);
+      itemHintsOpen[exIdx] = itemHintsOpen[exIdx].map(() => false);
+      itemRevealed[exIdx] = itemRevealed[exIdx].map(() => false);
+      checkedState[exIdx] = false;
+      showExplanationsState[exIdx] = false;
+      renderAll();
+    }
+
+    function renderExercise() {
+      const ex = exercises[activeExerciseIndex];
+      const container = document.getElementById('exerciseContainer');
+      const isChecked = checkedState[activeExerciseIndex];
+      const showExp = showExplanationsState[activeExerciseIndex];
+      const score = getExerciseScore(activeExerciseIndex);
+
+      let html = `
+        <!-- Exercise Header -->
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-6 border-b border-orange-200/70">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold mb-2">
+              <span>Exercise ${ex.id} of 7</span>
+              <span>•</span>
+              <span>10 Questions</span>
+            </div>
+            <h2 class="text-xl sm:text-3xl font-extrabold text-stone-900">${ex.title}</h2>
+            <p class="text-sm sm:text-base text-stone-600 mt-1.5">${ex.instruction}</p>
+          </div>
+
+          ${isChecked ? `
+            <div class="shrink-0 px-4 py-3 rounded-2xl ${score >= 8 ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-orange-50 border-orange-200 text-orange-900'} border text-center">
+              <div class="text-xs font-bold uppercase tracking-wider opacity-75">Your Score</div>
+              <div class="text-2xl font-extrabold">${score} / 10</div>
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- Questions Body -->
+        <div class="mt-6 space-y-4">
+      `;
+
+      // Render based on exercise mechanic
+      if (ex.type === "pills" || ex.type === "toggle" || ex.type === "contrast") {
+        ex.items.forEach((item, idx) => {
+          const chosen = userAnswers[activeExerciseIndex][idx];
+          const isCorrect = chosen === item.answer;
+          const isRevealed = itemRevealed[activeExerciseIndex][idx];
+          const isHintOpen = itemHintsOpen[activeExerciseIndex][idx];
+          const itemEvaluated = isChecked || isRevealed;
+
+          let cardBorder = "border-orange-200/80 bg-white";
+          if (itemEvaluated) {
+            cardBorder = isCorrect
+              ? "border-emerald-300 bg-emerald-50/40"
+              : "border-rose-300 bg-rose-50/40";
+          }
+
+          const displayGap = chosen
+            ? `<span class="px-2 py-0.5 rounded-lg font-extrabold ${
+                itemEvaluated
+                  ? (isCorrect ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-200 text-rose-900')
+                  : 'bg-orange-100 text-orange-800'
+              }">${chosen}</span>`
+            : `<span class="inline-block w-10 border-b-2 border-orange-400 text-center text-orange-400 font-bold">?</span>`;
+
+          html += `
+            <div class="p-4 sm:p-5 rounded-2xl border ${cardBorder} transition">
+              ${item.badge ? `<span class="inline-block mb-2 px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-xs font-semibold">${item.badge}</span>` : ''}
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+                <p class="text-sm sm:text-base font-medium text-stone-800 leading-relaxed">
+                  <span class="font-bold text-orange-600 mr-1.5">${idx + 1}.</span>
+                  ${item.before}${displayGap}${item.after}
+                </p>
+
+                <div class="flex flex-wrap gap-2 shrink-0">
+                  ${item.options.map(opt => {
+                    let btnClass = "bg-orange-50 hover:bg-orange-100 text-stone-800 border-orange-200";
+                    if (chosen === opt && !itemEvaluated) {
+                      btnClass = "sunset-gradient text-white border-transparent shadow-sm";
+                    } else if (itemEvaluated) {
+                      if (opt === item.answer) {
+                        btnClass = "bg-emerald-500 text-white border-emerald-600 font-bold";
+                      } else if (chosen === opt && opt !== item.answer) {
+                        btnClass = "bg-rose-500 text-white border-rose-600";
+                      } else {
+                        btnClass = "bg-stone-100 text-stone-400 border-stone-200 opacity-60";
+                      }
+                    }
+
+                    return `
+                      <button
+                        type="button"
+                        ${itemEvaluated ? 'disabled' : ''}
+                        onclick="selectAnswer(${activeExerciseIndex}, ${idx}, '${opt}')"
+                        class="pill-option px-3.5 py-2 rounded-xl border text-sm font-semibold min-w-[44px] ${btnClass}"
+                      >${opt}</button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              ${renderHelperControls(activeExerciseIndex, idx, isChecked)}
+
+              ${isHintOpen ? `
+                <div class="mt-2.5 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 flex items-start gap-2">
+                  <span>💡</span>
+                  <span><strong>Hint:</strong> ${item.hint}</span>
+                </div>
+              ` : ''}
+
+              ${((isChecked && showExp) || isRevealed) ? `
+                <div class="mt-2.5 pt-2.5 border-t border-stone-200/70 text-xs sm:text-sm flex items-start gap-2 ${isCorrect ? 'text-emerald-800' : 'text-rose-800'}">
+                  <span>${isCorrect ? '✅' : '📌'}</span>
+                  <span><strong>${isRevealed && !isChecked ? `Answer: "${item.answer}"` : (isCorrect ? 'Correct!' : `Answer: "${item.answer}"`)}</strong> — ${item.explanation}</span>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        });
+      } else if (ex.type === "dropdown") {
+        ex.items.forEach((item, idx) => {
+          const chosen = userAnswers[activeExerciseIndex][idx];
+          const isCorrect = chosen === item.answer;
+          const isRevealed = itemRevealed[activeExerciseIndex][idx];
+          const isHintOpen = itemHintsOpen[activeExerciseIndex][idx];
+          const itemEvaluated = isChecked || isRevealed;
+
+          let cardBorder = "border-orange-200/80 bg-white";
+          let selectStyle = "border-orange-300 bg-orange-50 text-stone-900 focus:ring-orange-400";
+          if (itemEvaluated) {
+            cardBorder = isCorrect ? "border-emerald-300 bg-emerald-50/40" : "border-rose-300 bg-rose-50/40";
+            selectStyle = isCorrect
+              ? "border-emerald-500 bg-emerald-100 text-emerald-900 font-bold"
+              : "border-rose-500 bg-rose-100 text-rose-900 font-bold";
+          }
+
+          html += `
+            <div class="p-4 sm:p-5 rounded-2xl border ${cardBorder} transition">
+              <div class="text-sm sm:text-base font-medium text-stone-800 leading-relaxed">
+                <span class="font-bold text-orange-600 mr-1.5">${idx + 1}.</span>
+                ${item.before}
+                <select
+                  ${itemEvaluated ? 'disabled' : ''}
+                  onchange="selectAnswer(${activeExerciseIndex}, ${idx}, this.value || null)"
+                  class="mx-1 px-3 py-1.5 rounded-xl border-2 text-sm font-bold outline-none transition cursor-pointer ${selectStyle}"
+                >
+                  <option value="" ${chosen === null ? 'selected' : ''}>Choose...</option>
+                  ${item.options.map(opt => `<option value="${opt}" ${chosen === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                </select>
+                ${item.after}
+              </div>
+
+              ${renderHelperControls(activeExerciseIndex, idx, isChecked)}
+
+              ${isHintOpen ? `
+                <div class="mt-2.5 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 flex items-start gap-2">
+                  <span>💡</span>
+                  <span><strong>Hint:</strong> ${item.hint}</span>
+                </div>
+              ` : ''}
+
+              ${((isChecked && showExp) || isRevealed) ? `
+                <div class="mt-2.5 pt-2.5 border-t border-stone-200/70 text-xs sm:text-sm flex items-start gap-2 ${isCorrect ? 'text-emerald-800' : 'text-rose-800'}">
+                  <span>${isCorrect ? '✅' : '📌'}</span>
+                  <span><strong>${isRevealed && !isChecked ? `Answer: "${item.answer}"` : (isCorrect ? 'Correct!' : `Answer: "${item.answer}"`)}</strong> — ${item.explanation}</span>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        });
+      } else if (ex.type === "errorFix") {
+        ex.items.forEach((item, idx) => {
+          const chosen = userAnswers[activeExerciseIndex][idx];
+          const isCorrect = chosen === item.answer;
+          const isRevealed = itemRevealed[activeExerciseIndex][idx];
+          const isHintOpen = itemHintsOpen[activeExerciseIndex][idx];
+          const itemEvaluated = isChecked || isRevealed;
+
+          let cardBorder = "border-orange-200/80 bg-white";
+          if (itemEvaluated) {
+            cardBorder = isCorrect ? "border-emerald-300 bg-emerald-50/30" : "border-rose-300 bg-rose-50/30";
+          }
+
+          html += `
+            <div class="p-4 sm:p-5 rounded-2xl border ${cardBorder} transition">
+              <div class="text-xs font-bold uppercase tracking-wider text-orange-600 mb-2">
+                ${idx + 1}. ${item.prompt}
+              </div>
+              <div class="grid grid-cols-1 gap-2">
+                ${item.choices.map(choice => {
+                  let btnStyle = "bg-orange-50/60 hover:bg-orange-100/80 border-orange-200 text-stone-800";
+                  let icon = "○";
+
+                  if (chosen === choice && !itemEvaluated) {
+                    btnStyle = "bg-orange-100 border-orange-500 text-orange-950 font-semibold ring-1 ring-orange-400";
+                    icon = "●";
+                  } else if (itemEvaluated) {
+                    if (choice === item.answer) {
+                      btnStyle = "bg-emerald-500 border-emerald-600 text-white font-semibold";
+                      icon = "✓";
+                    } else if (chosen === choice && choice !== item.answer) {
+                      btnStyle = "bg-rose-500 border-rose-600 text-white";
+                      icon = "✕";
+                    } else {
+                      btnStyle = "bg-stone-50 border-stone-200 text-stone-400 opacity-65";
+                    }
+                  }
+
+                  // Escape single quotes safely for onclick
+                  const safeChoice = choice.replace(/'/g, "\\'");
+                  return `
+                    <button
+                      type="button"
+                      ${itemEvaluated ? 'disabled' : ''}
+                      onclick="selectAnswer(${activeExerciseIndex}, ${idx}, '${safeChoice}')"
+                      class="w-full text-left px-4 py-2.5 rounded-xl border text-sm sm:text-base transition flex items-center gap-3 ${btnStyle}"
+                    >
+                      <span class="font-bold text-xs">${icon}</span>
+                      <span>${choice}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              ${renderHelperControls(activeExerciseIndex, idx, isChecked)}
+
+              ${isHintOpen ? `
+                <div class="mt-2.5 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 flex items-start gap-2">
+                  <span>💡</span>
+                  <span><strong>Hint:</strong> ${item.hint}</span>
+                </div>
+              ` : ''}
+
+              ${((isChecked && showExp) || isRevealed) ? `
+                <div class="mt-2.5 pt-2.5 border-t border-stone-200/70 text-xs sm:text-sm flex items-start gap-2 ${isCorrect ? 'text-emerald-800' : 'text-rose-800'}">
+                  <span>${isCorrect ? '✅' : '📌'}</span>
+                  <span>${item.explanation}</span>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        });
+      } else if (ex.type === "story") {
+        // Coherent narrative block with inline dropdowns
+        let gapCounter = 0;
+        let storyHtml = `<div class="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-orange-50/80 to-amber-50/50 border border-orange-200 text-base sm:text-lg leading-loose text-stone-800">`;
+
+        ex.segments.forEach(seg => {
+          storyHtml += `<span>${seg.text}</span>`;
+          if (seg.answer !== null) {
+            const currentGapIdx = gapCounter;
+            const chosen = userAnswers[activeExerciseIndex][currentGapIdx];
+            const isCorrect = chosen === seg.answer;
+            const isRevealed = itemRevealed[activeExerciseIndex][currentGapIdx];
+            const itemEvaluated = isChecked || isRevealed;
+
+            let selectStyle = "border-orange-400 bg-white text-orange-800";
+            if (itemEvaluated) {
+              selectStyle = isCorrect
+                ? "border-emerald-500 bg-emerald-100 text-emerald-900"
+                : "border-rose-500 bg-rose-100 text-rose-900";
+            }
+
+            storyHtml += `
+              <span class="inline-flex items-center mx-1 align-baseline">
+                <span class="text-xs font-extrabold text-orange-600 mr-1">(${currentGapIdx + 1})</span>
+                <select
+                  ${itemEvaluated ? 'disabled' : ''}
+                  onchange="selectAnswer(${activeExerciseIndex}, ${currentGapIdx}, this.value || null)"
+                  class="px-2.5 py-0.5 rounded-lg border-2 text-sm sm:text-base font-bold outline-none cursor-pointer ${selectStyle}"
+                >
+                  <option value="" ${chosen === null ? 'selected' : ''}>___</option>
+                  ${seg.options.map(opt => `<option value="${opt}" ${chosen === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                </select>
+              </span>
+            `;
+            gapCounter++;
+          }
+        });
+        storyHtml += `</div>`;
+        html += storyHtml;
+
+        // Per-gap Hint & Show Answer cards for all 10 story sentences/gaps
+        html += `<div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">`;
+        let gapCardIdx = 0;
+        ex.segments.forEach(seg => {
+          if (seg.answer !== null) {
+            const idx = gapCardIdx;
+            const chosen = userAnswers[activeExerciseIndex][idx];
+            const isCorrect = chosen === seg.answer;
+            const isRevealed = itemRevealed[activeExerciseIndex][idx];
+            const isHintOpen = itemHintsOpen[activeExerciseIndex][idx];
+
+            html += `
+              <div class="p-3.5 rounded-2xl bg-white border ${
+                (isChecked || isRevealed)
+                  ? (isCorrect ? 'border-emerald-300 bg-emerald-50/40' : 'border-rose-300 bg-rose-50/40')
+                  : 'border-orange-200/80'
+              }">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs sm:text-sm font-bold text-stone-800">
+                    <span class="text-orange-600">Gap (${idx + 1}):</span>
+                    ${chosen ? `<span class="ml-1 px-2 py-0.5 rounded bg-orange-100 text-orange-900">${chosen}</span>` : '<span class="text-stone-400 font-normal">not selected</span>'}
+                  </span>
+                  <div class="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onclick="toggleItemHint(${activeExerciseIndex}, ${idx})"
+                      class="px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
+                        isHintOpen
+                          ? 'bg-amber-200 text-amber-950'
+                          : 'bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200'
+                      }"
+                    >💡 ${isHintOpen ? 'Hide Hint' : 'Hint'}</button>
+                    <button
+                      type="button"
+                      ${(isRevealed || isChecked) ? 'disabled' : ''}
+                      onclick="revealItemAnswer(${activeExerciseIndex}, ${idx})"
+                      class="px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
+                        isRevealed
+                          ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                          : 'bg-stone-100 hover:bg-orange-100 text-stone-700 border border-stone-200 disabled:opacity-40'
+                      }"
+                    >👁️ ${isRevealed ? 'Shown' : 'Show Answer'}</button>
+                  </div>
+                </div>
+
+                ${isHintOpen ? `
+                  <p class="mt-2 text-xs text-amber-950 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
+                    <strong>Hint:</strong> ${seg.hint}
+                  </p>
+                ` : ''}
+
+                ${((isChecked && showExp) || isRevealed) ? `
+                  <p class="mt-2 text-xs ${isCorrect ? 'text-emerald-800' : 'text-rose-800'}">
+                    <strong>${isCorrect ? '✅' : '📌'} Answer: "${seg.answer}"</strong> — ${seg.explanation}
+                  </p>
+                ` : ''}
+              </div>
+            `;
+            gapCardIdx++;
+          }
+        });
+        html += `</div>`;
+      }
+
+      // Action Buttons Footer
+      const answeredCount = userAnswers[activeExerciseIndex].filter(a => a !== null).length;
+
+      html += `
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="mt-8 pt-6 border-t border-orange-200/80 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onclick="checkExercise(${activeExerciseIndex})"
+              class="sunset-gradient text-white font-bold px-6 py-3 rounded-2xl shadow-lg shadow-orange-500/25 hover:opacity-95 transition text-sm sm:text-base"
+            >
+              ✓ Check (${answeredCount}/10)
+            </button>
+
+            ${isChecked ? `
+              <button
+                type="button"
+                onclick="toggleExplanations(${activeExerciseIndex})"
+                class="px-4 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-semibold text-sm transition"
+              >
+                ${showExp ? 'Hide Explanations' : 'Show Explanations'}
+              </button>
+            ` : ''}
+
+            <button
+              type="button"
+              onclick="resetExercise(${activeExerciseIndex})"
+              class="px-4 py-3 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold text-sm transition"
+            >
+              ↻ Reset
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              ${activeExerciseIndex === 0 ? 'disabled' : ''}
+              onclick="activeExerciseIndex--; renderAll(); window.scrollTo({top: 0, behavior: 'smooth'});"
+              class="px-4 py-2.5 rounded-xl border border-orange-200 bg-white hover:bg-orange-50 text-stone-700 font-semibold text-sm disabled:opacity-40 transition"
+            >
+              ← Prev
+            </button>
+            <button
+              type="button"
+              ${activeExerciseIndex === exercises.length - 1 ? 'disabled' : ''}
+              onclick="activeExerciseIndex++; renderAll(); window.scrollTo({top: 0, behavior: 'smooth'});"
+              class="px-4 py-2.5 rounded-xl border border-orange-200 bg-white hover:bg-orange-50 text-stone-700 font-semibold text-sm disabled:opacity-40 transition"
+            >
+              Next →
+            </button>
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderExercise();
+      updateTotalScoreUI();
+    }
+
+    // Initialize App
+    renderAll();
+  </script>
+</body>
+</html>
